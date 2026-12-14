@@ -88,8 +88,7 @@ export default function Home() {
         <div className="participation-paths">
           <div className="participation-path implement-path"><div className="participation-icon"><Icon kind="code" /></div><h3>Implement</h3><p className="participation-purpose">Make interoperability work.</p><p>We’re seeking DNS providers, service providers, and registrars to build integrations, participate in pilots, and contribute engineering expertise.</p><a className="button button-primary" href={`${githubUrl}/docs/tree/main/integration-checklists`} target="_blank" rel="noreferrer">Become an integration partner <ExternalArrow /></a><nav className="onboarding-links" aria-label="Integration onboarding checklists"><a href={`${githubUrl}/docs/blob/main/integration-checklists/dns-provider-integration-checklist.md`} target="_blank" rel="noreferrer">DNS providers</a><a href={`${githubUrl}/docs/blob/main/integration-checklists/service-provider-integration-checklist.md`} target="_blank" rel="noreferrer">Service providers</a><a href={`${githubUrl}/docs/blob/main/integration-checklists/registrar-integration-checklist.md`} target="_blank" rel="noreferrer">Registrars</a></nav></div>
         </div>
-        <p className="participation-note">Technical participation is open to everyone and does not require financial sponsorship.</p>
-        <p className="participation-note"><a className="home-text-link" href="https://bit.ly/join-domain-connect-slack-new" target="_blank" rel="noreferrer">Join the Domain Connect Slack community <ExternalArrow /></a></p></div>
+        <p className="participation-note">Technical participation is open to everyone and does not require financial sponsorship.</p></div>
       </section>
       <section className="recognition-band" id="ecosystem" aria-labelledby="recognition-heading"><div className={`preview-width ${styles.section}`}>
         <p className="section-index">Industry participation</p>
