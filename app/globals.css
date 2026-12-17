@@ -1418,13 +1418,15 @@ footer {
 .site-header nav { justify-self: end; align-items: center; }
 .site-header nav a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
 .preview-home .site-header nav { gap: clamp(16px, 2.2vw, 32px); }
-@media (max-width: 1050px) {
+@media (max-width: 1100px) {
   .site-header, .preview-home .site-header { height: auto; grid-template-columns: minmax(0, 1fr); padding: 20px 28px 0; row-gap: 16px; }
-  .site-header nav, .preview-home .site-header nav { justify-self: stretch; width: auto; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--border); }
+  .site-header nav, .preview-home .site-header nav { justify-self: stretch; width: auto; margin: 0; display: grid; grid-template-columns: repeat(5, auto) max-content auto; gap: 0; border-top: 1px solid var(--border); }
   .site-header nav a, .preview-home .site-header nav a { padding: 14px 4px; font-size: 13px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .site-header, .preview-home .site-header { padding-inline: 20px; }
-  .site-header nav, .preview-home .site-header nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .site-header nav a, .preview-home .site-header nav a { font-size: 12px; }
+  .site-header nav, .preview-home .site-header nav { display: flex; flex-wrap: wrap; }
+  .site-header nav a, .preview-home .site-header nav a { font-size: clamp(11px, 3vw, 12px); flex: 1 0 23%; }
+  .site-header nav a:nth-child(n+5) { flex-basis: 29%; }
+  .site-header nav a:nth-child(4) { border-right: 0; }
 }

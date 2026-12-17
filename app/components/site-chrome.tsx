@@ -18,6 +18,7 @@ export function SiteHeader({ page }: { page: "home" | "sponsors" }) {
         <Link href="/sponsor/">Sponsor</Link>
         <a href="https://github.com/seamless-connect/docs" target="_blank" rel="noreferrer">Docs</a>
         <Link href={page === "home" ? "#support" : "/#support"}>Community</Link>
+        <Link href="/announcements/">Announcements</Link>
         <a href={githubUrl} target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a>
       </nav>
     </header>
