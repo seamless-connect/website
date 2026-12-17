@@ -1,0 +1,19 @@
+.story {
+  width: min(90%, 740px);
+  margin: clamp(3rem, 8vw, 7rem) auto;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.story h1, .story h2, .story h3 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 1.6em 0 0.55em;
+}
+.story h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-top: 0.55em; }
+.story h2 { font-size: 1.8rem; }
+.story h3 { font-size: 1.3rem; }
+.story time { display: block; font-size: 1rem; opacity: 0.75; }
+.story p, .story ul { margin: 1em 0; }
+.story ul { padding-left: 1.25em; list-style: disc; }
+.story a { text-decoration: underline; text-underline-offset: 0.18em; }
+.story a:hover { text-decoration-thickness: 2px; }
