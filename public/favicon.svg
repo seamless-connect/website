@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#20c952"/>
-  <path d="M14 12h38v12H28v7h24v21H14V40h24v-7H14z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    .a { fill: #0a0d12; } .b { fill: #6a55f5; } .s { fill: none; stroke: #ffffff; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) { .a { fill: #e9edf2; } .b { fill: #9b8cff; } .s { stroke: #090c10; } }
+  </style>
+  <clipPath id="tile"><rect width="16" height="16" rx="1.25"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path class="a" d="M0 0H16V4H6A2 2 0 0 0 6 8H10A2 2 0 0 1 10 12H0Z"/>
+    <path class="b" d="M16 4V16H0V12H10A2 2 0 0 0 10 8H6A2 2 0 0 1 6 4Z"/>
+    <path class="s" d="M16 4H6A2 2 0 0 0 6 8H10A2 2 0 0 1 10 12H0"/>
+  </g>
 </svg>

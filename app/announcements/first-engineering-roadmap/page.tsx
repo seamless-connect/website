@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { SiteHeader, SiteFooter } from "../../components/site-chrome";
-import styles from "../announcements.module.css";
+import { Arrow, ExternalArrow, PageHero, SiteFooter, SiteHeader } from "../../components/site-chrome";
 
 export const metadata = {
   title: "Seamless Connect’s first engineering roadmap",
@@ -10,12 +9,22 @@ export const metadata = {
 
 export default function RoadmapAnnouncement() {
   return (
-    <main id="top">
-      <SiteHeader page="sponsors" />
-      <article className={styles.story}>
-        <Link href="/announcements/">← Announcements</Link>
-        <h1>Seamless Connect’s first engineering roadmap</h1>
-        <time dateTime="2026-12-17">December 17, 2026</time>
+    <main>
+      <SiteHeader current="announcements" />
+      <PageHero eyebrow="Announcement · December 17, 2026" title={<>Seamless Connect’s first engineering roadmap<em>.</em></>}>
+        <p className="lede">We’re starting with a Domain Connect proxy, open-source Go libraries and a template verification service.</p>
+      </PageHero>
+      <div className="band"><div className="frame doc">
+        <aside className="doc-rail" aria-label="Announcement details">
+          <div className="doc-rail-inner">
+            <Link className="text-link" href="/announcements/"><span className="arrow" aria-hidden="true">←</span> All announcements</Link>
+            <dl>
+              <div><dt>Published</dt><dd><time dateTime="2026-12-17">December 17, 2026</time></dd></div>
+              <div><dt>Topic</dt><dd>Engineering roadmap</dd></div>
+            </dl>
+          </div>
+        </aside>
+      <article className="prose">
         <p>This week, Alex Bouma, Pawel Kowalik and Brian Toresdahl met to work through the first engineering roadmap for Seamless Connect, a nonprofit, open-source utility to make domains and agents easier to adopt and operate.</p>
         <p>The broader goal of the project is to coordinate across services to automate DNS configuration, DNSSEC, domain registration and agent registration. We’re starting with Domain Connect.</p>
         <p>As shared infrastructure, Seamless Connect connects two sides of the ecosystem:</p>
@@ -36,10 +45,15 @@ export default function RoadmapAnnouncement() {
         <p>For <strong>DNS providers</strong>, a shared service to automate template intake, verification, policy enforcement and ongoing maintenance.</p>
         <h2>Get involved</h2>
         <p>We’re interested in hearing from DNS providers and service providers who would like to participate in early integrations, as well as engineers who would like to contribute to any of the above.</p>
-        <p>Join us in the <a href="https://bit.ly/join-domain-connect-slack-new">Domain Connect Slack community</a>.</p>
-        <p><a href="https://github.com/seamless-connect">GitHub</a> · <a href="https://crowdfunding.linuxfoundation.org/initiatives/seamless-connect">Sponsor through the Linux Foundation</a></p>
+        <p>Join us in the <a href="https://bit.ly/join-domain-connect-slack-new" target="_blank" rel="noreferrer">Domain Connect Slack community</a>.</p>
+        <div className="text-links">
+          <a className="text-link" href="https://github.com/seamless-connect" target="_blank" rel="noreferrer">GitHub <ExternalArrow /></a>
+          <a className="text-link" href="https://crowdfunding.linuxfoundation.org/initiatives/seamless-connect" target="_blank" rel="noreferrer">Sponsor through the Linux Foundation <ExternalArrow /></a>
+          <Link className="text-link" href="/participate/">Participate <Arrow /></Link>
+        </div>
       </article>
-      <SiteFooter page="sponsors" />
+      </div></div>
+      <SiteFooter />
     </main>
   );
 }
