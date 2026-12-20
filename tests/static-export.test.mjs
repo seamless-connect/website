@@ -8,13 +8,22 @@ async function exportedHtml(pathname) {
   return readFile(new URL(pathname, outputUrl), "utf8");
 }
 
+// Visible text of exported markup: scripts and tags removed, whitespace collapsed.
+function visibleText(html) {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ");
+}
+
 test("exports the homepage and links to support", async () => {
   const html = await exportedHtml("index.html");
 
   assert.match(html, /Open Infrastructure for Cross-Provider Internet Operations/);
   assert.match(html, /href=["']\/sponsor\/["']/);
   assert.match(html, />Community</);
-  assert.match(html, />Docs</);
+  assert.match(html, />Documentation</);
+  assert.doesNotMatch(html.match(/<nav[^>]*aria-label="Primary navigation"[\s\S]*?<\/nav>/)[0], />Docs</);
   assert.match(html, />GitHub /);
   assert.doesNotMatch(html, /wordmark-mark/);
   assert.doesNotMatch(html, /s-mark/);
@@ -56,7 +65,7 @@ test("active pages link directly to the canonical sponsorship route", async () =
 test("exports the charter summary and links to the canonical charter", async () => {
   const html = await exportedHtml("charter/index.html");
 
-  assert.match(html, /Open infrastructure for cross-provider Internet coordination\./);
+  assert.match(visibleText(html), /Open infrastructure for cross-provider Internet coordination\./);
   assert.match(html, /What the charter establishes/);
   assert.match(html, /Governance and administrative home/);
   assert.match(
@@ -117,24 +126,24 @@ test("preserves sponsorship recognition while separating homepage participation 
 test("preserves capability scope and provides a conceptual workflow without invented commands", async () => {
   const homepage = await exportedHtml("index.html");
   const markup = homepage.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-  assert.match(markup, /Domain operations,/);
-  assert.match(markup, /made seamless\./);
-  assert.match(markup, /neutral coordination layer between service providers, DNS providers, and registrars/);
-  assert.match(markup, /Nonprofit administration is provided by/);
-  assert.match(markup, /Project roadmap/);
-  assert.match(markup, /<th scope="col">Roadmap<\/th>/);
-  assert.doesNotMatch(markup, /<th scope="col">Status<\/th>/);
+  const text = visibleText(homepage);
+  assert.match(text, /Domain operations, made seamless\./);
+  assert.match(text, /neutral coordination layer between service providers, DNS providers, and registrars/);
+  assert.match(text, /Nonprofit administration is provided by/);
+  assert.match(text, /Roadmap/);
   for (const anchor of ["dns-configuration", "dnssec", "primary-secondary-dns", "domain-registration", "agent-bootstrapping"]) {
     assert.ok(markup.includes(`href="/use-cases/#${anchor}"`));
   }
-  assert.match(markup, /not live availability/);
-  assert.match(markup, /Industry participation does not imply implemented integrations/);
-  assert.match(markup, /Technical participation is independent of sponsorship/);
-  assert.match(markup, /ONE INTEGRATION\. MANY PROVIDERS\./);
-  assert.equal((markup.match(/marker-start="url\(#network-arrow\)"/g) || []).length, 6);
-  assert.equal((markup.match(/marker-end="url\(#network-arrow\)"/g) || []).length, 6);
-  for (const label of ["ONE INTEGRATION. MANY PROVIDERS.", "Online Services", "Websites, Email, SaaS", "Developer Tools", "CLI, SDKs, Terraform", "AI Agents &amp; Platforms", "Codex, ChatGPT Work, autonomous agents", "DNS Provider", "Registrar", "Cross-provider coordination", "Conceptual network, not live integrations"]) assert.ok(markup.includes(label));
-  assert.doesNotMatch(markup, /<pre|<code|system-map|dns-strip|integration-grid/);
+  // The homepage names the initial focus only; other roadmap statuses live on /use-cases/.
+  assert.doesNotMatch(text, /Discovery and pilot design|planned/i);
+  assert.match(text, /not live availability/);
+  assert.match(text, /Industry participation does not imply implemented integrations/);
+  assert.match(text, /Technical participation is independent of sponsorship/);
+  // The hero shows a conceptual provider network, never a product command.
+  for (const label of ["One integration. Many providers.", "Online services", "Developer tools", "AI agents &amp; platforms", "Cross-provider coordination", "Registrars", "DNS providers", "Agent registries", "The domain owner authorizes"]) assert.ok(markup.includes(label), label);
+  assert.match(text, /Conceptual network, not live integrations\./);
+  assert.doesNotMatch(markup, /<pre|<code/);
+  assert.doesNotMatch(text, /\$ \w|\bseamless (?:apply|init|install|run)\b|npm install|npx |brew install|Done in \d/i);
   assert.match(markup, /href="https:\/\/github.com\/seamless-connect\/docs"/);
 });
 
@@ -196,6 +205,6 @@ test("exports use cases with navigation, discovery deep link, and capability sco
   assert.match(html, /Help build the Internet’s shared infrastructure/);
   assert.match(html, /Technical participation is open to everyone and does not require financial sponsorship/);
   for (const role of ["dns-provider", "service-provider", "registrar"]) assert.ok(html.includes(`/integration-checklists/${role}-integration-checklist.md`));
-  for (const name of ["Datum.net", "Cloud 66", "Implement", "Supporting the project."]) assert.ok(html.includes(name));
+  for (const name of ["Datum.net", "Cloud 66", "Become an integration partner", "Supporting the project."]) assert.ok(html.includes(name));
   assert.doesNotMatch(html, /Founding Contributors|Build with us\.|<h3>Fund<\/h3>/);
 });

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SiteHeader, SiteFooter } from "../components/site-chrome";
+import { Arrow, Eyebrow, PageHero, SiteFooter, SiteHeader } from "../components/site-chrome";
+import { posts } from "./posts";
 import styles from "./announcements.module.css";
 
 export const metadata = {
@@ -10,15 +11,30 @@ export const metadata = {
 
 export default function Announcements() {
   return (
-    <main id="top">
-      <SiteHeader page="sponsors" />
-      <article className={styles.story}>
-        <h1>Announcements</h1>
-        <time dateTime="2026-12-17">December 17, 2026</time>
-        <h2><Link href="/announcements/first-engineering-roadmap/">Seamless Connect’s first engineering roadmap</Link></h2>
-        <p>We’re starting with a Domain Connect proxy, open-source Go libraries and a template verification service.</p>
-      </article>
-      <SiteFooter page="sponsors" />
+    <main>
+      <SiteHeader current="announcements" />
+      <PageHero eyebrow="Announcements" title={<>News and project updates<em>.</em></>}>
+        <p className="lede">Engineering milestones, participation, and project news from Seamless Connect.</p>
+      </PageHero>
+      <section className="band" aria-labelledby="latest-heading">
+        <div className="frame">
+          <div className={styles.list}>
+            <Eyebrow index="→" id="latest-heading">Latest</Eyebrow>
+            <ol className="rows">
+              {posts.map((post) => (
+                <li key={post.slug}>
+                  <Link className={`row ${styles.post}`} href={`/announcements/${post.slug}/`}>
+                    <time className="row-index" dateTime={post.date}>{post.displayDate}</time>
+                    <span><span className={`row-title ${styles.title}`}>{post.title}</span><span className={styles.summary}>{post.summary}</span></span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+      <SiteFooter />
     </main>
   );
 }

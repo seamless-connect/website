@@ -3,10 +3,8 @@ import Link from "next/link";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
-import { ExternalArrow, SiteFooter, SiteHeader } from "../components/site-chrome";
+import { crowdfundingUrl, Eyebrow, ExternalArrow, PageHero, SiteFooter, SiteHeader } from "../components/site-chrome";
 import IndustryParticipants from "../components/industry-participants";
-import sponsorStyles from "./sponsor.module.css";
-import styles from "../sponsors/sponsors.module.css";
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,6 +16,10 @@ export const metadata: Metadata = {
 };
 
 const sourceUrl = "https://github.com/seamless-connect/website/blob/main/SPONSORS.md";
+
+function slug(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 function inlineMarkdown(value: string): ReactNode[] {
   return value
@@ -62,7 +64,7 @@ function MarkdownDocument({ source }: { source: string }) {
     }
 
     if (line.startsWith("## ")) {
-      blocks.push(<h2 key={index}>{inlineMarkdown(line.slice(3))}</h2>);
+      blocks.push(<h2 key={index} id={slug(line.slice(3))}>{inlineMarkdown(line.slice(3))}</h2>);
       index += 1;
       continue;
     }
@@ -103,7 +105,7 @@ function MarkdownDocument({ source }: { source: string }) {
       }
       const [head, , ...body] = rows;
       blocks.push(
-        <div className={styles.tableScroll} key={`table-${index}`}>
+        <div className="table-scroll" key={`table-${index}`}>
           <table>
             <thead>
               <tr>
@@ -147,33 +149,54 @@ export default function SponsorsPage() {
   const [body, sponsors] = markdown.split("## Founding Sponsors");
   const companies = sponsors.split("\n").filter((line) => line.startsWith("- ")).map((line) => line.slice(2));
 
+  const headings = body.split("\n").filter((line) => line.startsWith("## ")).map((line) => line.slice(3));
+
   return (
     <main>
-      <SiteHeader page="sponsors" />
+      <SiteHeader current="sponsor" />
 
-      <section className={sponsorStyles.hero}>
-        <p className="eyebrow"><span /> Sponsor Seamless Connect</p>
-        <h1>Support the shared infrastructure.</h1>
-        <p>Help sustain neutral cross-provider infrastructure, starting with Domain Connect.</p>
-        <a className="button button-primary" href="https://crowdfunding.linuxfoundation.org/initiatives/seamless-connect" target="_blank" rel="noreferrer">Contribute through Linux Foundation <ExternalArrow /></a>
-      </section>
+      <PageHero
+        eyebrow="Sponsor Seamless Connect"
+        title="Support the shared infrastructure."
+        actions={<a className="button button-primary" href={crowdfundingUrl} target="_blank" rel="noreferrer">Contribute through Linux Foundation <ExternalArrow /></a>}
+      >
+        <p className="lede">Help sustain neutral cross-provider infrastructure, starting with Domain Connect.</p>
+      </PageHero>
 
-      <article className={styles.document}>
-        <MarkdownDocument source={body} />
-      </article>
-      <section className={sponsorStyles.sponsors} aria-labelledby="founding-sponsors-heading">
-        <h2 className="section-index" id="founding-sponsors-heading">Founding Sponsors</h2>
-        <IndustryParticipants companies={companies} label="Founding sponsors" />
-        <p>Industry participation does not imply implemented integrations.</p>
-        <div className={styles.sourceNote}>
-          <span>Open source</span>
-          <a href={sourceUrl} target="_blank" rel="noreferrer">
-            View this page&apos;s source on GitHub <ExternalArrow />
-          </a>
+      <div className="band"><div className="frame doc">
+        <aside className="doc-rail" aria-label="Sponsorship summary">
+          <div className="doc-rail-inner">
+            <Eyebrow>On this page</Eyebrow>
+            <ol>
+              {[...headings, "Founding Sponsors"].map((heading, index) => (
+                <li key={heading}><a href={`#${slug(heading)}`}><span>{String(index + 1).padStart(2, "0")}</span><span>{heading}</span></a></li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+        <article className="prose">
+          <MarkdownDocument source={body} />
+        </article>
+      </div></div>
+
+      <section className="band" aria-labelledby="founding-sponsors">
+        <div className="frame">
+          <div className="section-head">
+            <div>
+              <Eyebrow index="→">Recognition</Eyebrow>
+              <h2 className="display" id="founding-sponsors">Founding Sponsors</h2>
+            </div>
+            <p className="body">Organizations supporting the project from the start.</p>
+          </div>
+          <IndustryParticipants companies={companies} label="Founding sponsors" />
+          <div className="row-foot source-row">
+            <p className="note">* Industry participation does not imply implemented integrations.</p>
+            <a className="note" href={sourceUrl} target="_blank" rel="noreferrer">View this page&apos;s source on GitHub <ExternalArrow /></a>
+          </div>
         </div>
       </section>
 
-      <SiteFooter page="sponsors" />
+      <SiteFooter />
     </main>
   );
 }

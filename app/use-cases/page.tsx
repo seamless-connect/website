@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "../components/site-chrome";
-import styles from "../sponsors/sponsors.module.css";
+import { Eyebrow, ExternalArrow, PageHero, SiteFooter, SiteHeader } from "../components/site-chrome";
+
+const sections = [
+  { id: "dns-configuration", name: "DNS Configuration", status: "Initial focus", focus: true },
+  { id: "dnssec", name: "DNSSEC", status: "Discovery and pilot design" },
+  { id: "primary-secondary-dns", name: "Primary / Secondary DNS", status: "Proposed" },
+  { id: "domain-registration", name: "Domain Registration", status: "Proposed" },
+  { id: "agent-bootstrapping", name: "Agent Bootstrapping", status: "Proposed" },
+];
+
+function SectionMeta({ index }: { index: number }) {
+  const section = sections[index];
+  return <p className="section-meta"><span className="row-index">{String(index + 1).padStart(2, "0")}</span><span className={section.focus ? "pill pill-accent" : "pill"}>{section.status.toLowerCase()}</span></p>;
+}
 
 export const metadata: Metadata = {
   alternates: { canonical: "/use-cases/" },
@@ -13,25 +25,24 @@ export const metadata: Metadata = {
 export default function UseCasesPage() {
   return (
     <main>
-      <SiteHeader page="sponsors" />
-      <section className={styles.hero}>
-        <p className="eyebrow"><span /> Use cases</p>
-        <p>Neutral coordination across independently operated providers.</p>
-      </section>
-      <article className={styles.document}>
-        <h1>Use Cases</h1>
+      <SiteHeader current="use-cases" />
+      <PageHero eyebrow="Use cases" title={<>Neutral coordination across independently operated providers<em>.</em></>}>
+        <p className="lede">The project&apos;s intended workflows, from the initial focus on DNS configuration through Domain Connect to proposed work on DNSSEC, primary and secondary DNS, domain registration, and agent bootstrapping.</p>
+      </PageHero>
+      <div className="band"><div className="frame doc">
+        <nav className="doc-rail" aria-label="Use case sections">
+          <div className="doc-rail-inner">
+            <Eyebrow>On this page</Eyebrow>
+            <ol>{sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span><span>{section.name}{section.focus && " (Domain Connect)"}</span></a></li>)}</ol>
+          </div>
+        </nav>
+      <article className="prose">
         <p>Seamless Connect is an open-source, nonprofit infrastructure project providing a neutral coordination layer between service providers, DNS providers, and registrars, initially focused on DNS configuration through Domain Connect.</p>
         <p>Early industry participation includes Name.com (Identity Digital), Cloudflare, DigiCert, Datum.net, and Cloud 66.</p>
         <p>These use cases describe the project&apos;s intended workflows. The initial focus is DNS configuration through Domain Connect; broader workflows are proposed or under development. Availability depends on the operation and participating provider integrations. Examples below illustrate protocols, proposals, and provider interfaces a workflow may employ; they do not imply implemented support. IETF drafts are works in progress, not finalized standards.</p>
-        <ul aria-label="Use case sections">
-          <li><a href="#dns-configuration">DNS Configuration (Domain Connect)</a></li>
-          <li><a href="#dnssec">DNSSEC</a></li>
-          <li><a href="#primary-secondary-dns">Primary / Secondary DNS</a></li>
-          <li><a href="#domain-registration">Domain Registration</a></li>
-          <li><a href="#agent-bootstrapping">Agent Bootstrapping</a></li>
-        </ul>
 
         <section aria-labelledby="dns-configuration">
+          <SectionMeta index={0} />
           <h2 id="dns-configuration">DNS Configuration (Domain Connect)</h2>
           <p>Configure DNS records across participating providers using Domain Connect templates and domain-owner authorization. For example, connect a domain to a hosting or email service without manually entering each record.</p>
           <p><strong>Initial focus:</strong> operationalizing Domain Connect through shared cross-provider coordination. Supported templates and operations depend on each provider integration.</p>
@@ -39,6 +50,7 @@ export default function UseCasesPage() {
         </section>
 
         <section aria-labelledby="dnssec">
+          <SectionMeta index={1} />
           <h2 id="dnssec">DNSSEC</h2>
           <p>Coordinate DNSSEC enablement between a registrar and an authoritative DNS provider, including publishing the delegation information needed to establish the chain of trust.</p>
           <p><strong>Discovery and pilot design:</strong> explore authorized coordination across independently operated providers using existing standards.</p>
@@ -46,6 +58,7 @@ export default function UseCasesPage() {
         </section>
 
         <section aria-labelledby="primary-secondary-dns">
+          <SectionMeta index={2} />
           <h2 id="primary-secondary-dns">Primary / Secondary DNS</h2>
           <p>Configure primary and secondary DNS zones across providers so multiple authoritative providers can serve the same zone, improving resilience and availability.</p>
           <p><strong>Proposed workflow:</strong> coordinate zone provisioning, full and incremental zone transfers (AXFR/IXFR), TSIG configuration for transfer authentication, and synchronization setup across participating DNS providers.</p>
@@ -53,6 +66,7 @@ export default function UseCasesPage() {
         </section>
 
         <section aria-labelledby="domain-registration">
+          <SectionMeta index={3} />
           <h2 id="domain-registration">Domain Registration</h2>
           <p>Coordinate domain registration across participating providers while keeping the domain owner in control of authorization and provider selection.</p>
           <p><strong>Proposed workflow:</strong> coordinate registration requests through participating registrars, subject to their availability, policies, and supported operations.</p>
@@ -60,6 +74,7 @@ export default function UseCasesPage() {
         </section>
 
         <section aria-labelledby="agent-bootstrapping">
+          <SectionMeta index={4} />
           <h2 id="agent-bootstrapping">Agent Bootstrapping</h2>
           <p>Publish agent discovery information through participating providers. This proposed use case aligns with the <a href="https://www.agenticnet.org/" target="_blank" rel="noreferrer">Foundation for Agentic Networks (FAN)</a> mission by supporting open, interoperable discovery publication without favoring particular protocols or providers.</p>
           <h3>DNS-based</h3>
@@ -71,12 +86,13 @@ export default function UseCasesPage() {
           <p>Adjacent discovery system: the <a href="https://github.com/modelcontextprotocol/registry/blob/main/docs/README.md" target="_blank" rel="noreferrer">MCP Registry</a> catalogs MCP servers; it is not an equivalent agent registry.</p>
           <p><strong>Proposed scope:</strong> authorized publication of discovery information. General agent communication, identity, and orchestration are outside this use case.</p>
         </section>
-        <p className={styles.sourceNote}>
+        <p className="source-note">
           <span>Build with the project</span>
-          <a href="https://github.com/seamless-connect/docs" target="_blank" rel="noreferrer">Explore documentation and integration guides ↗︎</a>
+          <a href="https://github.com/seamless-connect/docs" target="_blank" rel="noreferrer">Explore documentation and integration guides <ExternalArrow /></a>
         </p>
       </article>
-      <SiteFooter page="sponsors" />
+      </div></div>
+      <SiteFooter />
     </main>
   );
 }
