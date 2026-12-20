@@ -10,19 +10,19 @@ const checklistsUrl = `${docsUrl}/tree/main/integration-checklists`;
 const roadmap = [
   { name: "DNS configuration", anchor: "dns-configuration", detail: "via Domain Connect", focus: true },
   { name: "DNSSEC", anchor: "dnssec" },
-  { name: "Primary / Secondary DNS", anchor: "primary-secondary-dns" },
+  { name: "Primary / secondary DNS", anchor: "primary-secondary-dns" },
   { name: "Domain registration", anchor: "domain-registration" },
   { name: "Agent bootstrapping", anchor: "agent-bootstrapping" },
 ];
 
 const principles: { name: string; text: string; icon: IconKind }[] = [
-  { name: "Open", text: "Developed in the open with a transparent process.", icon: "globe" },
-  { name: "Neutral", text: "Designed to work across competing providers.", icon: "people" },
-  { name: "Interoperable", text: "Built on open standards and common interfaces.", icon: "lock" },
+  { name: "Open", text: "Code, specifications, and charter changes happen in public on GitHub.", icon: "globe" },
+  { name: "Neutral", text: "Works across competing providers without favoring any of them.", icon: "people" },
+  { name: "Interoperable", text: "Built on existing open standards instead of a new proprietary protocol.", icon: "lock" },
 ];
 
 const integrationPaths = [
-  { role: "DNS provider", slug: "dns-provider", text: "Make authorized automation easier to adopt." },
+  { role: "DNS provider", slug: "dns-provider", text: "Make authorized DNS automation easier to adopt." },
   { role: "Service provider", slug: "service-provider", text: "Less friction between signup and a working domain." },
   { role: "Registrar", slug: "registrar", text: "A new path to domain buyers." },
 ];
@@ -52,7 +52,7 @@ export default function Home() {
           <div className="col">
             <Eyebrow index="01">Use cases</Eyebrow>
             <h2 className="display" id="operations-heading">Integrate once.<br />Reach across providers.</h2>
-            <p className="body">Today, service providers build separate integrations with DNS providers and registrars. Seamless Connect begins with DNS configuration through Domain Connect, so participating providers can integrate once to reach a broader ecosystem.</p>
+            <p className="body">Today a service provider that wants to set up DNS for its customers builds a separate integration for every DNS provider and registrar. Seamless Connect starts with Domain Connect, so participating providers can integrate once and reach more of the ecosystem.</p>
             <div className="text-links"><Link className="text-link" href="/use-cases/">Explore use cases and protocols <Arrow /></Link></div>
           </div>
           <div className="col">
@@ -80,7 +80,7 @@ export default function Home() {
               <Eyebrow index="02">Open infrastructure</Eyebrow>
               <h2 className="display" id="open-heading">Built for the Internet,<br />not a single provider.</h2>
             </div>
-            <p className="body">Seamless Connect supports interoperability across competing providers while preserving their authority over authorization, policy, and execution. Provider workflows, APIs, CLIs, and authorized software agents are ways to access the coordination service.</p>
+            <p className="body">Competing providers can work together through Seamless Connect, and each one keeps control of its own authorization, policy, and execution. APIs, CLIs, provider workflows, and authorized software agents all reach the same coordination service.</p>
           </div>
           <ul className={`cells ${styles.principles}`}>
             {principles.map((principle, index) => (
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="col">
             <Eyebrow index="03">Build with us</Eyebrow>
             <h2 className={`display ${styles.buildTitle}`} id="community-heading">Help build the Internet’s shared infrastructure.</h2>
-            <p className="body">We’re seeking DNS providers, service providers, and registrars to build integrations, participate in pilots, and contribute engineering expertise.</p>
+            <p className="body">We need DNS providers, service providers, and registrars to build integrations and run pilots with us. Engineers who want to help are welcome too.</p>
             <a className={`button button-primary ${styles.buildButton}`} href={checklistsUrl} target="_blank" rel="noreferrer">Become an integration partner <ExternalArrow /></a>
             <p className="note">Technical participation is open to everyone and does not require financial sponsorship.</p>
           </div>
@@ -132,7 +132,7 @@ export default function Home() {
               <Eyebrow index="04">Industry participation</Eyebrow>
               <h2 className="display" id="recognition-heading">Building together.</h2>
             </div>
-            <p className="body">Technical contributions, integration collaboration, and industry participation to help make cross-provider operations easier.</p>
+            <p className="body">These organizations take part through engineering work, integration planning, or industry input.</p>
           </div>
           <IndustryParticipants />
           <div className="row-foot"><p className="note">* Industry participation does not imply implemented integrations.</p></div>
@@ -151,13 +151,13 @@ export default function Home() {
             <article>
               <Eyebrow>Current nonprofit administrator</Eyebrow>
               <h3>Foundation for Agentic Networks</h3>
-              <p>FAN provides the project’s current nonprofit administrative home.</p>
+              <p>FAN handles the project’s nonprofit administration today.</p>
               <div className="text-links"><a className="text-link" href={fanUrl} target="_blank" rel="noreferrer">About FAN <ExternalArrow /></a></div>
             </article>
             <article>
               <Eyebrow>Crowdfunding channel</Eyebrow>
               <h3>Linux Foundation</h3>
-              <p>Financial contributions can be made through Linux Foundation crowdfunding. The Linux Foundation is not the project administrator.</p>
+              <p>Financial contributions go through Linux Foundation crowdfunding. The Linux Foundation is not the project administrator.</p>
               <div className="text-links">
                 <a className="text-link" href={crowdfundingUrl} target="_blank" rel="noreferrer">Contribute <ExternalArrow /></a>
                 <Link className="text-link" href="/sponsor/">About sponsorship <Arrow /></Link>

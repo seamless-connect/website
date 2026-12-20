@@ -70,7 +70,7 @@ export function CrowdfundingBanner() {
   return (
     <aside className="banner band band-dark" aria-label="Crowdfunding announcement">
       <div className="frame">
-        <p><span className="banner-tag" aria-hidden="true">[new]</span><strong>Crowdfunding is now open through the Linux Foundation.</strong><span className="banner-more"> Help support the development of Seamless Connect.</span></p>
+        <p><span className="banner-tag" aria-hidden="true">[new]</span><strong>Crowdfunding is open through the Linux Foundation.</strong><span className="banner-more"> Help fund Seamless Connect.</span></p>
         <a href={crowdfundingUrl} target="_blank" rel="noreferrer">Support the project <ExternalArrow /></a>
       </div>
     </aside>
@@ -109,7 +109,7 @@ export function SiteFooter() {
           ))}
         </div>
         <p className="footer-legal">
-          <span>Seamless Connect is an open-source project hosted by the <a href={fanUrl} target="_blank" rel="noreferrer">Foundation for Agentic Networks (FAN)</a> under FAN&apos;s United States 501(c)(3) nonprofit governance. Technical participation and basic interoperability are open and are not conditioned on sponsorship.</span>
+          <span>Seamless Connect is an open-source project hosted by the <a href={fanUrl} target="_blank" rel="noreferrer">Foundation for Agentic Networks (FAN)</a> under FAN&apos;s United States 501(c)(3) nonprofit governance. Technical participation and basic interoperability are open to everyone, with or without sponsorship.</span>
           <span>© 2026</span>
         </p>
       </div>

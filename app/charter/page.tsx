@@ -46,7 +46,7 @@ export default function CharterPage() {
         </aside>
 
         <article className="prose">
-          <h2 id="overview" className="visually-hidden">Project Charter</h2>
+          <h2 id="overview" className="visually-hidden">Project charter</h2>
           <p>
             Seamless Connect is an open infrastructure project for coordinating
             operations between independently operated Internet services.
@@ -92,9 +92,9 @@ export default function CharterPage() {
             <Eyebrow index="→">Canonical source</Eyebrow>
             <h2 id="full-charter">Read the full charter</h2>
             <p>
-              The complete charter, including technical governance, funding principles,
-              standards participation, project assets, and amendment procedures, is
-              maintained publicly in the Seamless Connect GitHub repository.
+              The complete charter is public in the Seamless Connect GitHub repository. It
+              also covers technical governance, funding principles, standards
+              participation, project assets, and how to amend it.
             </p>
             <a className="button button-primary" href={charterUrl} target="_blank" rel="noreferrer">
               Read the full charter on GitHub <ExternalArrow />

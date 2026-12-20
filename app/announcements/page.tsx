@@ -14,7 +14,7 @@ export default function Announcements() {
     <main>
       <SiteHeader current="announcements" />
       <PageHero eyebrow="Announcements" title={<>News and project updates<em>.</em></>}>
-        <p className="lede">Engineering milestones, participation, and project news from Seamless Connect.</p>
+        <p className="lede">What we’re building, who’s involved, and what changed.</p>
       </PageHero>
       <section className="band" aria-labelledby="latest-heading">
         <div className="frame">
