@@ -78,7 +78,7 @@ export function CrowdfundingBanner() {
 }
 
 const footerGroups: { title: string; links: [string, string][] }[] = [
-  { title: "Project", links: [["Use Cases", "/use-cases/"], ["Announcements", "/announcements/"], ["Charter", "/charter/"], ["Funding principles", "/sponsor/"]] },
+  { title: "Project", links: [["Use Cases", "/use-cases/"], ["Announcements", "/announcements/"], ["Charter", "/charter/"], ["Funding principles", "/sponsor/"], ["Design system", "/design-system/"]] },
   { title: "Build", links: [["Integration guides", `${docsUrl}/tree/main/integration-checklists`], ["Documentation", docsUrl], ["Specification", `${githubUrl}/spec`], ["GitHub", githubUrl]] },
   { title: "Participate", links: [["Build with us", "/participate/"], ["Sponsor the project", "/sponsor/"], ["Contribute", githubUrl]] },
   { title: "Ecosystem", links: [["Domain Connect", "https://www.domainconnect.org/"], ["IETF DCONN", "https://datatracker.ietf.org/wg/dconn/about/"], ["Foundation for Agentic Networks", fanUrl], ["Identity Digital", "https://www.identity.digital/"]] },
